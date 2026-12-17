@@ -18,38 +18,48 @@ in
     ../pkg/esp.nix
     ../pkg/stm32.nix
     ../pkg/kicad.nix
+    ../pkg/vscode.nix
   ];
 
   home = {
     username = user;
     homeDirectory = "/home/${user}";
-    stateVersion = "26.05";
+    stateVersion = "26.11";
 
-    packages = with pkgs; [
-      minicom
-      picocom
-      bat
-      eza
-      fzf
-      zoxide
-      lazygit
-      delta
-      tmux
-      ncdu
-      tldr
-      hexyl
-      dive
-      lua-language-server
-      bash-language-server
-      taplo
-      stylua
-      (rpi-imager.overrideAttrs (old: {
-        postPatch = (old.postPatch or "") + ''
-          sed -i '0,/^import QtQuick$/s//import QtQuick\nimport QtQuick.Controls.Material/' src/wizard/WritingStep.qml
-          grep -q 'Controls.Material' src/wizard/WritingStep.qml
-        '';
-      }))
-    ];
+    packages = (
+      with pkgs;
+      [
+        minicom
+        picocom
+        bat
+        eza
+        fzf
+        zoxide
+        lazygit
+        delta
+        tmux
+        ncdu
+        tldr
+        hexyl
+        dive
+        lua-language-server
+        bash-language-server
+        taplo
+        stylua
+        libreoffice
+        gimp-with-plugins
+        obsidian
+        pcsx2
+        avrdude
+        qbittorrent
+        cutter
+        awscli2
+        gamemode
+        gamescope
+        r2modman
+        vulkan-tools
+      ]
+    );
 
     shell.enableShellIntegration = true;
   };

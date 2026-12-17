@@ -46,7 +46,25 @@ in
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
+  nixpkgs.config.problems.handlers."gtk+".broken = "ignore";
+
   programs.zsh.enable = true;
+
+  programs.wireshark = {
+    enable = true;
+    package = pkgs.wireshark;
+    dumpcap.enable = true;
+    usbmon.enable = true;
+  };
+
+  programs.steam = {
+    enable = true;
+    remotePlay.openFirewall = true;
+    dedicatedServer.openFirewall = true;
+    gamescopeSession.enable = true;
+    extraCompatPackages = [
+    ];
+  };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.${user} = {
@@ -61,6 +79,7 @@ in
       "plugdev"
       "kvm"
       "libvirtd"
+      "wireshark"
     ];
     packages = with pkgs; [
       kdePackages.kate
@@ -75,8 +94,6 @@ in
 
   services.fwupd.enable = true;
   zramSwap.enable = true;
-
-  programs.wireshark.enable = true;
 
   programs.nh = {
     enable = true;
@@ -96,10 +113,16 @@ in
   programs.nix-ld = {
     enable = true;
     libraries = with pkgs; [
+      glib
+      krb5
+      zstd
+      brotli
+      zlib
       stdenv.cc.cc.lib
       zlib
       openssl
       libusb1
+      pkgsi686Linux.libusb1
       systemd
       ncurses
       libffi
@@ -183,7 +206,7 @@ in
     alsa.support32Bit = true;
     pulse.enable = true;
     # If you want to use JACK applications, uncomment this
-    jack.enable = true;
+    jack.enable = false;
   };
 
   # Enable touchpad support (enabled default in most desktopManager).
@@ -259,6 +282,10 @@ in
     socat
     p7zip
     unrar
+    stlink
+    openocd
+    stlink-gui
+    stlink-tool
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -302,6 +329,6 @@ in
   # and migrated your data accordingly.
   #
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
-  system.stateVersion = "26.05"; # Did you read the comment?
+  system.stateVersion = "26.11"; # Did you read the comment?
 
 }
